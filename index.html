@@ -131,72 +131,72 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
 
     <!-- stacked cards (like the reference): one job per card -->
     <div data-home-cards="1" style="padding-top:20px; flex:1 0 auto; display:flex; flex-direction:column;">
-      <div onClick="{{ startBuild }}" class="hcard" style="position:relative; border-radius:30px 30px 0 0; padding:16px 20px 40px; background:#6B4EF2; color:#fff; cursor:pointer; box-shadow:0 -6px 18px rgba(29,29,31,.12);">
+      <div onClick="{{ startBuild }}" class="hcard" style="position:relative; border-radius:30px 30px 0 0; padding:12px 20px 32px; background:#6B4EF2; color:#fff; cursor:pointer; box-shadow:0 -6px 18px rgba(29,29,31,.12);">
         <div style="display:flex; align-items:center; gap:12px;">
-          <div style="width:40px; height:40px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4" stroke="#1D1D1F" stroke-width="2.2" stroke-linejoin="round"></path></svg>
+          <div style="width:34px; height:34px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4" stroke="#1D1D1F" stroke-width="2.2" stroke-linejoin="round"></path></svg>
           </div>
           <div style="flex:1; min-width:0;">
-            <div style="font-size:17px; font-weight:800;">{{ t.homeBuild }}</div>
+            <div style="font-size:16px; font-weight:800;">{{ t.homeBuild }}</div>
             <div style="font-size:12px; font-weight:600; opacity:.9; margin-top:1px;">{{ t.homeBuildSub }}</div>
           </div>
-          <div style="width:36px; height:36px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <div style="width:32px; height:32px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </div>
         </div>
       </div>
-      <div onClick="{{ openScan }}" class="hcard" style="position:relative; margin-top:-26px; border-radius:30px 30px 0 0; padding:16px 20px 40px; background:#F7C744; color:#1D1D1F; cursor:pointer; box-shadow:0 -6px 18px rgba(29,29,31,.12);">
+      <div onClick="{{ openScan }}" class="hcard" style="position:relative; margin-top:-22px; border-radius:30px 30px 0 0; padding:12px 20px 32px; background:#F7C744; color:#1D1D1F; cursor:pointer; box-shadow:0 -6px 18px rgba(29,29,31,.12);">
         <div style="display:flex; align-items:center; gap:12px;">
-          <div style="width:40px; height:40px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 10h8M8 14h5" stroke="#1D1D1F" stroke-width="2.2" stroke-linecap="round"></path></svg>
+          <div style="width:34px; height:34px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 10h8M8 14h5" stroke="#1D1D1F" stroke-width="2.2" stroke-linecap="round"></path></svg>
           </div>
           <div style="flex:1; min-width:0;">
-            <div style="font-size:17px; font-weight:800;">{{ t.homeScan }}</div>
+            <div style="font-size:16px; font-weight:800;">{{ t.homeScan }}</div>
             <div style="font-size:12px; font-weight:600; opacity:.85; margin-top:1px;">{{ t.homeScanSub }}</div>
           </div>
-          <div style="width:36px; height:36px; flex:none; border-radius:50%; background:#1D1D1F; display:flex; align-items:center; justify-content:center;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <div style="width:32px; height:32px; flex:none; border-radius:50%; background:#1D1D1F; display:flex; align-items:center; justify-content:center;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </div>
         </div>
       </div>
-      <div onClick="{{ openTracker }}" class="hcard" style="position:relative; margin-top:-26px; border-radius:30px 30px 0 0; padding:16px 20px 40px; background:#1D1D1F; color:#fff; cursor:pointer; box-shadow:0 -6px 18px rgba(29,29,31,.12);">
+      <div onClick="{{ openTracker }}" class="hcard" style="position:relative; margin-top:-22px; border-radius:30px 30px 0 0; padding:12px 20px 32px; background:#1D1D1F; color:#fff; cursor:pointer; box-shadow:0 -6px 18px rgba(29,29,31,.12);">
         <div style="display:flex; align-items:center; gap:12px;">
-          <div style="width:40px; height:40px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#1D1D1F" stroke-width="2.2"></rect><path d="M8 9h8M8 13h8M8 17h5" stroke="#1D1D1F" stroke-width="2.2" stroke-linecap="round"></path></svg>
+          <div style="width:34px; height:34px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#1D1D1F" stroke-width="2.2"></rect><path d="M8 9h8M8 13h8M8 17h5" stroke="#1D1D1F" stroke-width="2.2" stroke-linecap="round"></path></svg>
           </div>
           <div style="flex:1; min-width:0;">
             <div style="display:flex; align-items:center; gap:7px;">
-              <span style="font-size:17px; font-weight:800;">{{ t.homeTrack }}</span>
+              <span style="font-size:16px; font-weight:800;">{{ t.homeTrack }}</span>
               <span style="font-size:10px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; background:#C9D886; color:#1D1D1F; padding:3px 6px; border-radius:6px;">{{ t.soon }}</span>
             </div>
             <div style="font-size:12px; font-weight:600; opacity:.85; margin-top:1px;">{{ t.homeTrackSub }}</div>
           </div>
-          <div style="width:36px; height:36px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <div style="width:32px; height:32px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </div>
         </div>
       </div>
       <!-- big lime card: choose a template (new user) or continue your resume (returning user) -->
-      <div onClick="{{ homeMainGo }}" class="hcard" data-home-main="1" style="position:relative; flex:1 0 auto; margin-top:-26px; border-radius:30px 30px 0 0; padding:16px 20px calc(110px + env(safe-area-inset-bottom)); background:#C9D886; color:#1D1D1F; cursor:pointer; box-shadow:0 -6px 18px rgba(29,29,31,.12);">
+      <div onClick="{{ homeMainGo }}" class="hcard" data-home-main="1" style="position:relative; flex:1 0 auto; margin-top:-22px; border-radius:30px 30px 0 0; padding:12px 20px calc(88px + env(safe-area-inset-bottom)); background:#C9D886; color:#1D1D1F; cursor:pointer; box-shadow:0 -6px 18px rgba(29,29,31,.12);">
         <div style="display:flex; align-items:center; gap:12px;">
-          <div style="width:40px; height:40px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7M9 17h5" stroke="#1D1D1F" stroke-width="2.2" stroke-linejoin="round"></path></svg>
+          <div style="width:34px; height:34px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7M9 17h5" stroke="#1D1D1F" stroke-width="2.2" stroke-linejoin="round"></path></svg>
           </div>
           <div style="flex:1; min-width:0;">
-            <div style="font-size:17px; font-weight:800;">{{ homeMainTitle }}</div>
+            <div style="font-size:16px; font-weight:800;">{{ homeMainTitle }}</div>
             <div style="font-size:12px; font-weight:600; opacity:.85; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ homeMainSub }}</div>
           </div>
         </div>
-        <div style="font-size:25px; font-weight:800; line-height:1.12; letter-spacing:-.3px; margin-top:16px; white-space:pre-line;">{{ homeMainHead }}</div>
+        <div style="font-size:21px; font-weight:800; line-height:1.15; letter-spacing:-.3px; margin-top:10px; white-space:pre-line;">{{ homeMainHead }}</div>
         <sc-if value="{{ homeHasScore }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex; align-items:center; gap:10px; margin-top:12px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
             <div style="flex:1; height:8px; border-radius:4px; background:rgba(29,29,31,.15); overflow:hidden;"><div style="height:100%; width:{{ homeScoreW }}; border-radius:4px; background:#1D1D1F;"></div></div>
             <span style="font-size:13px; font-weight:800;">{{ homeScoreTxt }}</span>
           </div>
         </sc-if>
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px;">
           <span style="font-size:13.5px; font-weight:700;">{{ homeMainMeta }}</span>
-          <span style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:800; background:#1D1D1F; color:#fff; padding:10px 14px; border-radius:13px; white-space:nowrap;">{{ homeMainCta }}
+          <span style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:800; background:#1D1D1F; color:#fff; padding:9px 13px; border-radius:13px; white-space:nowrap;">{{ homeMainCta }}
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </span>
         </div>
