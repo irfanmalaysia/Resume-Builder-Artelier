@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ArtelierIrfan Resume | Build Your Resume, Avoid Job Scams</title>
-<meta name="description" content="Build a professional resume in 5 minutes, check job ads for scam warning signs and send your resume straight to the employer's WhatsApp. Resumes in English or Bahasa Melayu.">
+<meta name="description" content="Build a professional resume in 5 minutes, check job ads for scam warning signs and send your resume straight to the employer's WhatsApp.">
 <meta name="theme-color" content="#F1EEE6">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -87,14 +87,6 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
         <span style="font-size:11px; color:#6F6A60; font-weight:500;">{{ t.brandSub }}</span>
         <span style="font-size:15.5px; color:#1D1D1F; font-weight:700;">ArtelierIrfan</span>
       </div>
-    </div>
-    <!-- resume language (the app itself is always English) -->
-    <div style="display:flex; align-items:center; gap:7px;">
-    <span style="font-size:10.5px; font-weight:700; color:#5F5A52; line-height:1.15; text-align:right;">Resume<br>language</span>
-    <div style="display:flex; background:#fff; border:1px solid #E2DDD0; border-radius:13px; padding:3px; gap:2px;">
-      <div onClick="{{ setMs }}" style="padding:8px 11px; border-radius:10px; font-size:12.5px; font-weight:800; cursor:pointer; background:{{ msBg }}; color:{{ msFg }};">BM</div>
-      <div onClick="{{ setEn }}" style="padding:8px 11px; border-radius:10px; font-size:12.5px; font-weight:800; cursor:pointer; background:{{ enBg }}; color:{{ enFg }};">EN</div>
-    </div>
     </div>
   </div>
 
@@ -2556,7 +2548,7 @@ class Component extends DCLogic {
       const raw = window.localStorage.getItem('artelier-resume-v1');
       if (raw) {
         const o = JSON.parse(raw);
-        this.setState({ d: o.d || null, tpl: o.tpl || 'moden', lang: o.lang || 'en', mColor: o.mColor || 'navy', editedAt: o.editedAt || 0 });
+        this.setState({ d: o.d || null, tpl: o.tpl || 'moden', lang: 'en', mColor: o.mColor || 'navy', editedAt: o.editedAt || 0 });
       }
     } catch (e) {}
     this.paint();
@@ -3037,7 +3029,7 @@ class Component extends DCLogic {
         ['exp', 'edu', 'certs', 'projects', 'cocu', 'refs'].forEach((k) => { if (!Array.isArray(d[k])) d[k] = blank[k]; });
         if (d.photo && String(d.photo).indexOf('data:image/') !== 0) d.photo = '';
         const tpls = ['moden', 'klasik', 'minimal', 'formal', 'kreatif', 'ats'];
-        this.setState({ d, step: 0, confirmClear: false, tpl: tpls.indexOf(o.tpl) >= 0 ? o.tpl : this.state.tpl, mColor: o.mColor || this.state.mColor, lang: o.lang === 'en' ? 'en' : o.lang === 'ms' ? 'ms' : this.state.lang });
+        this.setState({ d, step: 0, confirmClear: false, tpl: tpls.indexOf(o.tpl) >= 0 ? o.tpl : this.state.tpl, mColor: o.mColor || this.state.mColor, lang: 'en' });
         this.showToast(t.backupLoaded); this.track('backup_open');
       } catch (e) { this.showToast(t.backupBad); }
     };
