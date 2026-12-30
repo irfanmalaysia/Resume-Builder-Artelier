@@ -350,16 +350,18 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
               <div style="font-size:11.5px; color:#8E8E93; margin-top:3px; line-height:1.4;">{{ t.dutiesTip }}</div>
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
                 <sc-for list="{{ it.bullets }}" as="b" hint-placeholder-count="2">
-                  <div style="display:flex; align-items:center; gap:8px;">
-                    <div style="width:22px; height:22px; flex:none; border-radius:7px; background:var(--accent,#007AFF); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#fff;">{{ b.n }}</div>
-                    <input class="fld" type="text" data-b="{{ b.key }}" value="{{ b.value }}" placeholder="{{ b.placeholder }}" onChange="{{ b.onChange }}" onKeyDown="{{ b.onKeyDown }}" style="padding:10px 12px; font-size:13.5px;">
-                    <sc-if value="{{ b.hasMic }}" hint-placeholder-val="{{ false }}">
-                      <div onClick="{{ b.onMic }}" title="{{ t.micBtn }}" style="width:30px; height:30px; flex:none; border-radius:10px; background:{{ b.micBg }}; color:{{ b.micFg }}; border:1px solid #E5E5EA; display:flex; align-items:center; justify-content:center; cursor:pointer;">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2.2"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>
+                  <div style="display:flex; align-items:flex-start; gap:8px;">
+                    <div style="width:22px; height:22px; flex:none; border-radius:7px; background:var(--accent,#007AFF); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#fff; margin-top:9px;">{{ b.n }}</div>
+                    <textarea class="fld" rows="1" data-b="{{ b.key }}" data-grow="1" value="{{ b.value }}" placeholder="{{ b.placeholder }}" onChange="{{ b.onChange }}" onKeyDown="{{ b.onKeyDown }}" style="padding:10px 12px; font-size:13.5px; line-height:1.4; resize:none; overflow:hidden; min-height:66px;"></textarea>
+                    <div style="display:flex; flex-direction:column; gap:6px; flex:none; margin-top:5px;">
+                      <sc-if value="{{ b.hasMic }}" hint-placeholder-val="{{ false }}">
+                        <div onClick="{{ b.onMic }}" title="{{ t.micBtn }}" style="width:30px; height:30px; flex:none; border-radius:10px; background:{{ b.micBg }}; color:{{ b.micFg }}; border:1px solid #E5E5EA; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2.2"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>
+                        </div>
+                      </sc-if>
+                      <div onClick="{{ b.remove }}" style="width:30px; height:30px; flex:none; border-radius:10px; background:#fff; border:1px solid #E5E5EA; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#6E6E73" stroke-width="2.4" stroke-linecap="round"></path></svg>
                       </div>
-                    </sc-if>
-                    <div onClick="{{ b.remove }}" style="width:30px; height:30px; flex:none; border-radius:10px; background:#fff; border:1px solid #E5E5EA; display:flex; align-items:center; justify-content:center; cursor:pointer;">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#6E6E73" stroke-width="2.4" stroke-linecap="round"></path></svg>
                     </div>
                   </div>
                 </sc-for>
@@ -2501,9 +2503,16 @@ class Component extends DCLogic {
     this.setupInstall();
     this._navScreen = this.state.screen; this._navStep = this.state.step || 0;
     setTimeout(() => this.updateCarousel(), 50);
+    document.addEventListener('input', (ev) => { if (ev.target && ev.target.dataset && ev.target.dataset.grow) this.growBox(ev.target); }, true);
+    window.addEventListener('resize', () => this.growDuties());
+    setTimeout(() => this.growDuties(), 60);
   }
+  // duty boxes get taller to show the whole sentence (no sideways scrolling)
+  growBox(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; }
+  growDuties() { Array.prototype.forEach.call(document.querySelectorAll('textarea[data-grow]'), (el) => this.growBox(el)); }
   componentDidUpdate() {
     this.paint();
+    this.growDuties();
     this.animateNav();
     try { window.localStorage.setItem('artelier-resume-v1', JSON.stringify({ d: this.state.d, tpl: this.state.tpl, lang: this.state.lang, mColor: this.state.mColor })); } catch (e) {}
   }
