@@ -1,14 +1,14 @@
 {
   "name": "ArtelierIrfan Resume",
   "short_name": "ArtelierIrfan",
-  "description": "Bina resume profesional dan surat permohonan kerja dalam 5 minit.",
+  "description": "Build a professional resume and cover letter in 5 minutes.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F5F5F7",
-  "theme_color": "#F5F5F7",
-  "lang": "ms",
+  "background_color": "#F1EEE6",
+  "theme_color": "#F1EEE6",
+  "lang": "en",
   "icons": [
     {
       "src": "assets/icon-192.png",
