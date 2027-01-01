@@ -167,9 +167,8 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
           <div style="flex:1; min-width:0;">
             <div style="display:flex; align-items:center; gap:7px;">
               <span style="font-size:16px; font-weight:800;">{{ t.homeTrack }}</span>
-              <span style="font-size:10px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; background:#C9D886; color:#1D1D1F; padding:3px 6px; border-radius:6px;">{{ t.soon }}</span>
             </div>
-            <div style="font-size:12px; font-weight:600; opacity:.85; margin-top:1px;">{{ t.homeTrackSub }}</div>
+            <div style="font-size:12px; font-weight:600; opacity:.85; margin-top:1px;">{{ homeTrackSub }}</div>
           </div>
           <div style="width:32px; height:32px; flex:none; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -201,6 +200,102 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
           </span>
         </div>
       </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ MY APPLICATIONS (tracker) ============ -->
+  <sc-if value="{{ isApps }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Apps" class="scroll" style="height:100%; overflow-y:auto; padding:calc(76px + env(safe-area-inset-top)) 0 calc(112px + env(safe-area-inset-bottom));">
+    <div style="padding:2px 20px 0; display:flex; align-items:flex-end; justify-content:space-between; gap:12px;">
+      <div>
+        <div style="font-size:28px; font-weight:800; line-height:1.05; letter-spacing:-.4px;">{{ t.trkTitle }}</div>
+        <div style="font-size:12.5px; color:#5F5A52; margin-top:5px; font-weight:600;">{{ trkSummary }}</div>
+      </div>
+      <div onClick="{{ openAddApp }}" title="{{ t.trkAdd }}" style="width:44px; height:44px; flex:none; border-radius:14px; background:#1D1D1F; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path></svg>
+      </div>
+    </div>
+
+    <!-- plan -->
+    <sc-if value="{{ trkFree }}" hint-placeholder-val="{{ true }}">
+      <div style="margin:14px 20px 0; background:#fff; border:1px solid #E2DDD0; border-radius:16px; padding:11px 13px; display:flex; align-items:center; gap:10px;">
+        <div style="flex:1;">
+          <div style="font-size:12px; font-weight:800;">{{ trkPlanLabel }}</div>
+          <div style="display:flex; gap:4px; margin-top:6px;">
+            <sc-for list="{{ trkBars }}" as="bar" hint-placeholder-count="3">
+              <div style="flex:1; height:5px; border-radius:3px; background:{{ bar }};"></div>
+            </sc-for>
+          </div>
+        </div>
+        <div onClick="{{ openUpgrade }}" style="flex:none; font-size:12px; font-weight:800; color:#fff; background:#1D1D1F; padding:8px 11px; border-radius:10px; cursor:pointer;">{{ t.trkUpgrade }}</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ trkPaid }}" hint-placeholder-val="{{ false }}">
+      <div style="margin:14px 20px 0; background:#1D1D1F; color:#fff; border-radius:16px; padding:11px 13px; display:flex; align-items:center; gap:10px;">
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:12.5px; font-weight:800;">{{ trkPassLabel }}</div>
+          <div style="font-size:11.5px; color:rgba(255,255,255,.78); margin-top:2px;">{{ trkCodeLabel }}</div>
+        </div>
+        <div onClick="{{ copyCode }}" style="flex:none; font-size:12px; font-weight:800; color:#1D1D1F; background:#C9D886; padding:8px 11px; border-radius:10px; cursor:pointer;">{{ t.trkCopyCode }}</div>
+      </div>
+    </sc-if>
+
+    <!-- filters -->
+    <sc-if value="{{ trkHasApps }}" hint-placeholder-val="{{ true }}">
+      <div class="chips" style="display:flex; gap:6px; padding:12px 20px 0; overflow-x:auto;">
+        <sc-for list="{{ trkFilters }}" as="f" hint-placeholder-count="4">
+          <div onClick="{{ f.pick }}" style="flex:none; font-size:12px; font-weight:800; padding:7px 11px; border-radius:10px; cursor:pointer; background:{{ f.bg }}; color:{{ f.fg }}; border:1px solid {{ f.border }};">{{ f.label }}</div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- follow-up nudge -->
+    <sc-if value="{{ trkHasFollow }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ followNudgeGo }}" style="margin:12px 20px 0; background:#FBEFC6; border:1px solid #F2D98C; border-radius:14px; padding:10px 12px; display:flex; align-items:center; gap:10px; cursor:pointer;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;"><circle cx="12" cy="12" r="9" stroke="#8A4B00" stroke-width="2"></circle><path d="M12 7v5l3 2" stroke="#8A4B00" stroke-width="2" stroke-linecap="round"></path></svg>
+        <div style="flex:1; font-size:12px; line-height:1.4; color:#5C3300; font-weight:600;">{{ trkFollowText }}</div>
+        <sc-if value="{{ trkFree }}" hint-placeholder-val="{{ true }}">
+          <span style="flex:none; font-size:10px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; background:#1D1D1F; color:#fff; padding:3px 6px; border-radius:6px;">{{ t.trkPassTag }}</span>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- empty -->
+    <sc-if value="{{ trkEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="margin:16px 20px 0; background:#fff; border:1px solid #E2DDD0; border-radius:22px; padding:18px;">
+        <div style="width:48px; height:48px; border-radius:15px; background:#ECE7FD; display:flex; align-items:center; justify-content:center;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#6B4EF2" stroke-width="2"></rect><path d="M8 9h8M8 13h8M8 17h5" stroke="#6B4EF2" stroke-width="2" stroke-linecap="round"></path></svg>
+        </div>
+        <div style="font-size:17px; font-weight:800; margin-top:12px;">{{ t.trkEmptyTitle }}</div>
+        <div style="font-size:13px; color:#4A4F57; margin-top:5px; line-height:1.5;">{{ t.trkEmptyText }}</div>
+        <div onClick="{{ openAddApp }}" style="margin-top:14px; text-align:center; padding:13px; border-radius:13px; background:#1D1D1F; color:#fff; font-size:14px; font-weight:800; cursor:pointer;">{{ t.trkAdd }}</div>
+      </div>
+    </sc-if>
+
+    <!-- stacked application cards -->
+    <div style="padding:14px 14px 0;">
+      <sc-for list="{{ trkCards }}" as="c" hint-placeholder-count="3">
+        <div onClick="{{ c.open }}" style="position:relative; margin-top:{{ c.mt }}; border-radius:28px; padding:15px 16px {{ c.pb }}; background:{{ c.bg }}; color:{{ c.fg }}; cursor:pointer; box-shadow:0 -6px 18px rgba(29,29,31,.14);">
+          <div style="display:flex; align-items:center; gap:11px;">
+            <div style="width:38px; height:38px; flex:none; border-radius:50%; background:#fff; color:#1D1D1F; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;">{{ c.initials }}</div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ c.company }}</div>
+              <div style="font-size:12px; font-weight:600; opacity:.9; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ c.role }}</div>
+            </div>
+            <div style="width:32px; height:32px; flex:none; border-radius:50%; background:{{ c.arrowBg }}; display:flex; align-items:center; justify-content:center;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="{{ c.arrowFg }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:7px; margin-top:10px; flex-wrap:wrap;">
+            <span style="font-size:10.5px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; background:{{ c.chipBg }}; color:{{ c.chipFg }}; padding:3px 8px; border-radius:7px;">{{ c.status }}</span>
+            <span style="font-size:11.5px; font-weight:600; opacity:.9;">{{ c.sent }}</span>
+            <sc-if value="{{ c.follow }}" hint-placeholder-val="{{ false }}">
+              <span style="font-size:10.5px; font-weight:800; background:#FBEFC6; color:#5C3300; padding:3px 7px; border-radius:7px;">{{ t.trkNeedsFollow }}</span>
+            </sc-if>
+          </div>
+        </div>
+      </sc-for>
     </div>
   </div>
   </sc-if>
@@ -1033,6 +1128,223 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
     </div>
   </sc-if>
 
+  <!-- ===== APPLICATION DETAIL (stages) ===== -->
+  <sc-if value="{{ appOpen }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="AppDetail" class="scroll {{ appAnim }}" style="position:absolute; inset:0; z-index:86; background:#F1EEE6; overflow-y:auto; padding:calc(14px + env(safe-area-inset-top)) 20px 40px;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <div onClick="{{ closeApp }}" style="width:42px; height:42px; border-radius:13px; background:#fff; border:1px solid #E2DDD0; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="#1D1D1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </div>
+        <span style="font-size:14px; font-weight:800;">{{ t.trkStages }}</span>
+        <div onClick="{{ deleteApp }}" title="{{ t.trkDelete }}" style="width:42px; height:42px; border-radius:13px; background:#fff; border:1px solid #E2DDD0; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" stroke="#5F5A52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </div>
+      </div>
+      <div style="font-size:25px; font-weight:800; line-height:1.12; letter-spacing:-.3px; margin-top:16px;">{{ appCompany }}</div>
+      <div style="font-size:14px; font-weight:700; color:#4A4F57; margin-top:4px;">{{ appRole }}</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+        <span style="font-size:11.5px; font-weight:700; background:#fff; border:1px solid #E2DDD0; padding:5px 9px; border-radius:9px;">{{ appVia }}</span>
+        <sc-if value="{{ appHasScan }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size:11.5px; font-weight:700; background:{{ appScanBg }}; color:{{ appScanFg }}; padding:5px 9px; border-radius:9px;">{{ appScanLabel }}</span>
+        </sc-if>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+        <sc-for list="{{ appStages }}" as="s" hint-placeholder-count="4">
+          <div style="border-radius:24px; padding:14px 16px; background:{{ s.bg }}; color:{{ s.fg }}; border:{{ s.border }};">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <span style="font-size:11px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; padding:3px 8px; border-radius:7px; background:{{ s.chipBg }}; color:{{ s.chipFg }};">{{ s.chip }}</span>
+              <span style="font-size:11.5px; font-weight:700;">{{ s.date }}</span>
+            </div>
+            <div style="font-size:{{ s.size }}; font-weight:800; margin-top:8px; line-height:1.15;">{{ s.title }}</div>
+            <div style="font-size:12px; line-height:1.45; margin-top:3px; opacity:.92;">{{ s.note }}</div>
+            <sc-if value="{{ s.isFuture }}" hint-placeholder-val="{{ false }}">
+              <div onClick="{{ s.reach }}" style="display:inline-block; margin-top:10px; font-size:12.5px; font-weight:800; padding:9px 12px; border-radius:11px; background:#F1EEE6; color:#1D1D1F; cursor:pointer;">{{ t.trkMarkReached }}</div>
+            </sc-if>
+            <sc-if value="{{ s.isInterview }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">
+                <span style="font-size:11.5px; font-weight:800;">{{ t.trkInterviewWhen }}</span>
+                <input class="fld" type="datetime-local" value="{{ appInterview }}" onChange="{{ onInterview }}" style="padding:10px 12px; font-size:14px;">
+                <div onClick="{{ interviewCal }}" style="text-align:center; font-size:12.5px; font-weight:800; padding:10px; border-radius:12px; background:#fff; color:#1D1D1F; cursor:pointer;">{{ interviewCalLabel }}</div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+
+        <sc-if value="{{ appIsClosed }}" hint-placeholder-val="{{ false }}">
+          <div style="border-radius:24px; padding:14px 16px; background:#1D1D1F; color:#fff;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <span style="font-size:16px; font-weight:800;">{{ appClosedLabel }}</span>
+              <div onClick="{{ reopenApp }}" style="font-size:12px; font-weight:800; padding:7px 10px; border-radius:10px; background:#fff; color:#1D1D1F; cursor:pointer;">{{ t.trkUndo }}</div>
+            </div>
+            <div style="font-size:12px; margin-top:4px; color:rgba(255,255,255,.8);">{{ t.trkClosedNote }}</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ appIsOpenCase }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex; gap:8px;">
+            <div onClick="{{ markRejected }}" style="flex:1; text-align:center; font-size:12.5px; font-weight:800; padding:11px 8px; border-radius:13px; background:#fff; border:1px solid #D6D0C2; cursor:pointer;">{{ t.trkRejected }}</div>
+            <div onClick="{{ markNoReply }}" style="flex:1; text-align:center; font-size:12.5px; font-weight:800; padding:11px 8px; border-radius:13px; background:#fff; border:1px solid #D6D0C2; cursor:pointer;">{{ t.trkNoReply }}</div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- follow-up (Pass) -->
+      <sc-if value="{{ appCanFollow }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:12px; background:#FBEFC6; border:1px solid #F2D98C; border-radius:20px; padding:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-size:14px; font-weight:800; color:#3D2400;">{{ appFollowTitle }}</span>
+            <sc-if value="{{ trkFree }}" hint-placeholder-val="{{ true }}">
+              <span style="font-size:10px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; background:#1D1D1F; color:#fff; padding:3px 6px; border-radius:6px;">{{ t.trkPassTag }}</span>
+            </sc-if>
+          </div>
+          <div style="font-size:12px; color:#5C3300; margin-top:3px; line-height:1.45;">{{ t.trkFollowHint }}</div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <div onClick="{{ followWa }}" style="flex:1.3; text-align:center; font-size:12.5px; font-weight:800; padding:11px 8px; border-radius:12px; background:#1D1D1F; color:#fff; cursor:pointer;">{{ followWaLabel }}</div>
+            <div onClick="{{ followCal }}" style="flex:1; text-align:center; font-size:12.5px; font-weight:800; padding:11px 8px; border-radius:12px; background:#fff; color:#1D1D1F; cursor:pointer;">{{ t.trkRemindMe }}</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- notes -->
+      <div style="margin-top:12px; background:#fff; border:1px solid #E2DDD0; border-radius:20px; padding:14px;">
+        <div style="font-size:12px; font-weight:700; color:#5F5A52;">{{ t.trkNotes }}</div>
+        <textarea class="fld" rows="3" value="{{ appNotes }}" placeholder="{{ t.trkNotesPh }}" onChange="{{ onAppNotes }}" style="margin-top:8px; min-height:80px;"></textarea>
+        <div style="font-size:11.5px; color:#5F5A52; margin-top:8px;">{{ appContact }}</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== ADD APPLICATION ===== -->
+  <sc-if value="{{ addOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; inset:0; z-index:91; display:flex; flex-direction:column; justify-content:flex-end;">
+      <div onClick="{{ closeAddApp }}" class="{{ addBgAnim }}" style="position:absolute; inset:0; background:rgba(29,29,31,.45);"></div>
+      <div class="{{ addAnim }}" style="position:relative; background:#F1EEE6; border-radius:26px 26px 0 0; max-height:90%; display:flex; flex-direction:column; padding:10px 0 0;">
+        <div style="width:40px; height:5px; border-radius:3px; background:#D6D0C2; margin:0 auto 12px;"></div>
+        <div style="padding:0 20px; display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-size:18px; font-weight:800;">{{ t.trkAddTitle }}</div>
+            <div style="font-size:12px; color:#5F5A52; margin-top:3px; line-height:1.4;">{{ addHint }}</div>
+          </div>
+          <div onClick="{{ closeAddApp }}" style="flex:none; font-size:13px; font-weight:800; padding:9px 14px; border-radius:12px; background:#fff; border:1px solid #E2DDD0; cursor:pointer;">{{ t.trkCancel }}</div>
+        </div>
+        <div class="scroll" style="overflow-y:auto; flex:1; min-height:0; padding:14px 20px calc(24px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <span style="font-size:12px; font-weight:700; color:#5F5A52;">{{ t.trkCompany }}</span>
+            <input class="fld" type="text" value="{{ addCompany }}" placeholder="e.g. Koperasi Maju Bhd." onChange="{{ onAddCompany }}">
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <span style="font-size:12px; font-weight:700; color:#5F5A52;">{{ t.trkRole }}</span>
+            <input class="fld" type="text" value="{{ addRole }}" placeholder="e.g. Accounts Clerk" onChange="{{ onAddRole }}">
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <span style="font-size:12px; font-weight:700; color:#5F5A52;">{{ t.trkSentVia }}</span>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <sc-for list="{{ addVias }}" as="v" hint-placeholder-count="4">
+                <div onClick="{{ v.pick }}" style="font-size:12.5px; font-weight:800; padding:8px 12px; border-radius:10px; cursor:pointer; background:{{ v.bg }}; color:{{ v.fg }}; border:1px solid {{ v.border }};">{{ v.label }}</div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px;">
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <span style="font-size:12px; font-weight:700; color:#5F5A52;">{{ t.trkPhone }}</span>
+              <input class="fld" type="tel" value="{{ addPhone }}" placeholder="012-345 6789" onChange="{{ onAddPhone }}">
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <span style="font-size:12px; font-weight:700; color:#5F5A52;">{{ t.trkEmail }}</span>
+              <input class="fld" type="email" value="{{ addEmail }}" placeholder="hr@company.com" onChange="{{ onAddEmail }}">
+            </div>
+          </div>
+          <sc-if value="{{ addHasErr }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:12px; color:#B42318; font-weight:700;">{{ addErr }}</div>
+          </sc-if>
+          <div onClick="{{ saveAddApp }}" style="margin-top:4px; text-align:center; padding:14px; border-radius:15px; background:#1D1D1F; color:#fff; font-size:14.5px; font-weight:800; cursor:pointer;">{{ t.trkSave }}</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== UPGRADE / PASS ===== -->
+  <sc-if value="{{ upOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; inset:0; z-index:92; display:flex; flex-direction:column; justify-content:flex-end;">
+      <div onClick="{{ closeUpgrade }}" class="{{ upBgAnim }}" style="position:absolute; inset:0; background:rgba(29,29,31,.45);"></div>
+      <div data-upgrade-sheet="1" class="{{ upAnim }}" style="position:relative; background:#fff; border-radius:26px 26px 0 0; max-height:92%; display:flex; flex-direction:column; padding:10px 0 0;">
+        <div style="width:40px; height:5px; border-radius:3px; background:#D6D0C2; margin:0 auto 10px;"></div>
+        <div class="scroll" style="overflow-y:auto; flex:1; min-height:0; padding:4px 22px calc(26px + env(safe-area-inset-bottom));">
+
+          <!-- after payment -->
+          <sc-if value="{{ upIsDone }}" hint-placeholder-val="{{ false }}">
+            <div style="width:52px; height:52px; border-radius:16px; background:#E6EDC4; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; color:#3B4A0F;">✓</div>
+            <div style="font-size:21px; font-weight:800; margin-top:12px;">{{ t.payDoneTitle }}</div>
+            <div style="font-size:13px; color:#4A4F57; margin-top:6px; line-height:1.5;">{{ payDoneText }}</div>
+            <div style="margin-top:14px; background:#F1EEE6; border-radius:16px; padding:14px; text-align:center;">
+              <div style="font-size:11.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#5F5A52;">{{ t.payYourCode }}</div>
+              <div style="font-size:24px; font-weight:800; letter-spacing:1.5px; margin-top:4px;">{{ payDoneCode }}</div>
+              <div style="font-size:11.5px; color:#5F5A52; margin-top:4px; line-height:1.4;">{{ t.payCodeHint }}</div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              <div onClick="{{ copyCode }}" style="flex:1; text-align:center; padding:13px; border-radius:13px; background:#F1EEE6; font-size:14px; font-weight:800; cursor:pointer;">{{ t.trkCopyCode }}</div>
+              <div onClick="{{ closeUpgrade }}" style="flex:1.3; text-align:center; padding:13px; border-radius:13px; background:#1D1D1F; color:#fff; font-size:14px; font-weight:800; cursor:pointer;">{{ t.payDoneBtn }}</div>
+            </div>
+          </sc-if>
+
+          <!-- checking a payment -->
+          <sc-if value="{{ upIsChecking }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:19px; font-weight:800; margin-top:6px;">{{ t.payChecking }}</div>
+            <div style="font-size:13px; color:#4A4F57; margin-top:6px; line-height:1.5;">{{ payCheckText }}</div>
+            <sc-if value="{{ payCheckFailed }}" hint-placeholder-val="{{ false }}">
+              <div onClick="{{ retryCheck }}" style="margin-top:14px; text-align:center; padding:13px; border-radius:13px; background:#1D1D1F; color:#fff; font-size:14px; font-weight:800; cursor:pointer;">{{ t.payRetry }}</div>
+            </sc-if>
+          </sc-if>
+
+          <!-- choose a pass -->
+          <sc-if value="{{ upIsChoose }}" hint-placeholder-val="{{ true }}">
+            <div style="width:52px; height:52px; border-radius:16px; background:#ECE7FD; display:flex; align-items:center; justify-content:center;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#6B4EF2" stroke-width="2"></rect><path d="M8 9h8M8 13h8M8 17h5" stroke="#6B4EF2" stroke-width="2" stroke-linecap="round"></path></svg>
+            </div>
+            <div style="font-size:21px; font-weight:800; margin-top:12px; line-height:1.2;">{{ upTitle }}</div>
+            <div style="font-size:13px; color:#4A4F57; margin-top:6px; line-height:1.5;">{{ t.upText }}</div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+              <div style="display:flex; gap:10px; font-size:13.5px; font-weight:700;"><span style="color:#6B4EF2; font-weight:800;">✓</span>{{ t.upB1 }}</div>
+              <div style="display:flex; gap:10px; font-size:13.5px; font-weight:700;"><span style="color:#6B4EF2; font-weight:800;">✓</span>{{ t.upB2 }}</div>
+              <div style="display:flex; gap:10px; font-size:13.5px; font-weight:700;"><span style="color:#6B4EF2; font-weight:800;">✓</span>{{ t.upB3 }}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:16px;">
+              <sc-for list="{{ upPlans }}" as="pl" hint-placeholder-count="2">
+                <div onClick="{{ pl.pick }}" style="position:relative; display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:16px; background:{{ pl.bg }}; border:2px solid {{ pl.border }}; cursor:pointer;">
+                  <div style="width:20px; height:20px; flex:none; border-radius:50%; border:2px solid {{ pl.radio }}; display:flex; align-items:center; justify-content:center;"><div style="width:10px; height:10px; border-radius:50%; background:{{ pl.dot }};"></div></div>
+                  <div style="flex:1;">
+                    <div style="display:flex; align-items:center; gap:7px;">
+                      <span style="font-size:15px; font-weight:800;">{{ pl.name }}</span>
+                      <sc-if value="{{ pl.best }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; background:#C9D886; color:#1D1D1F; padding:3px 6px; border-radius:6px;">{{ t.upBest }}</span></sc-if>
+                    </div>
+                    <div style="font-size:12px; color:#5F5A52; margin-top:2px;">{{ pl.note }}</div>
+                  </div>
+                  <div style="font-size:18px; font-weight:800;">{{ pl.price }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:14px;">
+              <span style="font-size:12px; font-weight:700; color:#5F5A52;">{{ t.upEmail }}</span>
+              <input class="fld" type="email" value="{{ upEmail }}" placeholder="you@email.com" onChange="{{ onUpEmail }}">
+            </div>
+            <sc-if value="{{ upHasErr }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:12px; color:#B42318; font-weight:700; margin-top:8px;">{{ upErr }}</div>
+            </sc-if>
+            <div onClick="{{ startPay }}" style="margin-top:12px; text-align:center; padding:15px; border-radius:15px; background:{{ payBtnBg }}; color:#fff; font-size:15px; font-weight:800; cursor:pointer;">{{ payBtnLabel }}</div>
+            <div style="font-size:11.5px; color:#5F5A52; margin-top:8px; text-align:center; line-height:1.45;">{{ t.upTerms }}</div>
+            <div onClick="{{ toggleRedeem }}" style="margin-top:12px; text-align:center; font-size:13px; font-weight:800; color:#4A4F57; cursor:pointer;">{{ t.upHaveCode }}</div>
+            <sc-if value="{{ upShowRedeem }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex; gap:8px; margin-top:8px;">
+                <input class="fld" type="text" value="{{ upCode }}" placeholder="AI-XXXX-XXXX" onChange="{{ onUpCode }}" style="flex:1; min-width:0; text-transform:uppercase;">
+                <div onClick="{{ redeemCode }}" style="flex:none; display:flex; align-items:center; padding:0 16px; border-radius:12px; background:#1D1D1F; color:#fff; font-size:13px; font-weight:800; cursor:pointer;">{{ redeemLabel }}</div>
+              </div>
+            </sc-if>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
   <!-- ===== TEMPLATE DETAIL ===== -->
   <sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
     <div class="scroll {{ detAnim }}" style="position:absolute; inset:0; z-index:85; background:{{ detBg }}; overflow-y:auto; padding:calc(14px + env(safe-area-inset-top)) 20px 30px;">
@@ -1129,6 +1441,7 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
           <div class="anim-pop" style="display:flex; align-items:center; gap:8px; background:var(--accent,#6B4EF2); color:#fff; padding:10px 16px; border-radius:14px;">
             <sc-if value="{{ tb.isHome }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7v8a1 1 0 0 1-1 1h-4v-6H8v6H4a1 1 0 0 1-1-1z" stroke="#fff" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
             <sc-if value="{{ tb.isBuild }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4" stroke="#fff" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+            <sc-if value="{{ tb.isApps }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#fff" stroke-width="2"></rect><path d="M8 9h8M8 13h8M8 17h5" stroke="#fff" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
             <sc-if value="{{ tb.isPreview }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7M9 17h5" stroke="#fff" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
             <span style="font-size:13.5px; font-weight:800;">{{ tb.label }}</span>
           </div>
@@ -1137,6 +1450,7 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', function () 
           <div style="padding:10px;">
             <sc-if value="{{ tb.isHome }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7v8a1 1 0 0 1-1 1h-4v-6H8v6H4a1 1 0 0 1-1-1z" stroke="#9A9488" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
             <sc-if value="{{ tb.isBuild }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4" stroke="#9A9488" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+            <sc-if value="{{ tb.isApps }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#9A9488" stroke-width="2"></rect><path d="M8 9h8M8 13h8M8 17h5" stroke="#9A9488" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
             <sc-if value="{{ tb.isPreview }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7M9 17h5" stroke="#9A9488" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
           </div>
         </sc-if>
@@ -1387,6 +1701,28 @@ class Component extends DCLogic {
         homeTplTitle: 'Choose a template', homeTplHead: 'Modern, Classic,\nATS Pro & more.', homeTplMeta: '6 templates', homeTplCta: 'View',
         homeResTitle: 'Your resume', homeContinueAt: 'Continue at\nstep ', homeReady: 'Ready to\ndownload', homeResCta: 'Continue', homeResReadyCta: 'Preview', homeScore: 'Score ',
         editedJust: 'Edited just now', editedToday: 'Edited today', editedYesterday: 'Edited yesterday', editedDays: ' days ago', editedPrefix: 'Edited ', notStarted: 'Pick a design, then fill in your details',
+        tabApps: 'Applications', trkTitle: 'My applications', trkAdd: 'Add application', trkUpgrade: 'Upgrade', trkCopyCode: 'Copy code', trkPassTag: 'Pass',
+        trkNeedsFollow: 'Follow up', trkEmptyTitle: 'Track every job you apply for', trkEmptyText: 'When you send your resume with “Send to employer”, it appears here automatically. You can also add one yourself.',
+        trkStages: 'Application stages', trkDelete: 'Delete application', trkMarkReached: 'Mark as reached', trkInterviewWhen: 'Interview date & time', trkUndo: 'Undo',
+        trkClosedNote: 'Kept for your records. Not counted in “needs follow-up”.', trkRejected: 'Rejected', trkNoReply: 'No reply',
+        trkFollowHint: 'A short, polite follow-up often gets a reply. Tap to open WhatsApp with the message ready.', trkRemindMe: 'Remind me',
+        trkNotes: 'Notes', trkNotesPh: 'e.g. Bring SPM certificate copy. Contact: Mr. Hafiz (HR).', trkAddTitle: 'Add application', trkCancel: 'Cancel',
+        trkCompany: 'Company', trkRole: 'Position', trkSentVia: 'Sent via', trkPhone: 'WhatsApp (optional)', trkEmail: 'E-mail (optional)', trkSave: 'Save application',
+        trkNeedName: 'Add the company or the position.', trkAutoAdded: 'Added to My applications.', trkFullToast: 'Free plan full (3 applications) — upgrade to track this one.',
+        trkDeleted: 'Application deleted.', trkCopied: 'Unlock code copied.',
+        stSent: 'Sent', stScreen: 'Screening', stInterview: 'Interview', stOffer: 'Offer', stRejected: 'Rejected', stNoReply: 'No reply',
+        stSentNote: 'Resume sent. Waiting for the employer.', stScreenNote: 'The employer contacted you.', stInterviewNote: 'Add the date so you don’t miss it.', stOfferNote: 'Congratulations! Tap when you get an offer.',
+        viaWa: 'WhatsApp', viaEmail: 'E-mail', viaWalk: 'Walk-in', viaPortal: 'Job portal', viaOther: 'Other', sentVia: 'Sent via ',
+        upTitleLimit: 'You’ve tracked 3 free applications', upTitleFollow: 'Follow-up reminders are a Pass feature', upTitlePlain: 'Get the ArtelierIrfan Pass',
+        upText: 'Keep applying without losing track. Building and downloading your resume stays the same.',
+        upB1: 'Track unlimited applications', upB2: 'Follow-up reminders + add to calendar', upB3: 'Ready-made WhatsApp follow-up messages',
+        upBest: 'Best value', upEmail: 'E-mail for your receipt', upTerms: 'One-time payment · no auto-renew · passes are non-refundable once activated. Paid securely with CHIP (FPX online banking & e-wallets).',
+        upHaveCode: 'Have an unlock code?', upRedeem: 'Unlock', upPay: 'Pay ', upPaySoon: 'Payments open soon', upPayBusy: 'Opening payment…', upNeedEmail: 'Enter a valid e-mail for your receipt.',
+        upPayErr: 'Couldn’t start the payment. Check your internet and try again.', upSoonToast: 'Payments are opening soon. Thank you for your interest!',
+        upCodeBad: 'That code wasn’t found or has expired.', upCodeOk: 'Unlocked! Your Pass is active.',
+        payChecking: 'Confirming your payment…', payCheckWait: 'This usually takes a few seconds. Please keep this page open.', payCheckFail: 'We couldn’t confirm the payment yet. If money left your account, tap “Check again” in a minute — or contact us with your receipt.',
+        payRetry: 'Check again', payDoneTitle: 'You’re all set!', payDoneBtn: 'Start tracking', payYourCode: 'Your unlock code', payCodeHint: 'Save this code. Enter it on a new phone to unlock your Pass again.',
+        payFailed: 'Payment was not completed. You have not been charged.', activeUntil: 'Pass active until ',
         scoreTitle: 'Resume score', scoreSub: 'Follow the tips below to raise your score.', scorePerfect: 'Great! Your resume is complete and polished.', fixBtn: 'Fix',
         lvl0: 'Needs work', lvl1: 'Fair', lvl2: 'Good', lvl3: 'Excellent',
         tName: 'Add your full name.', tTitle: 'Add the job title or field you are applying for.', tPhone: 'Add a phone number.', tEmail: 'Add a valid email (e.g. name@gmail.com).', tLoc: 'Add your location (city, state).',
@@ -2296,12 +2632,13 @@ class Component extends DCLogic {
       // WhatsApp
       sharePhone: st.sharePhone || '', onSharePhone: (ev) => this.setState({ sharePhone: ev.target.value, sharePhoneSet: true }),
       shareHasPhone: !!num, shareNoPhone: !num,
-      shareWaChat: () => { window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank'); this.track('share_wa_chat'); },
+      shareWaChat: () => { this.autoTrackFromSend('whatsapp'); window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank'); this.track('share_wa_chat'); },
       shareWaStep2d: canShare ? t.shareWaStep2dShare : t.shareWaStep2dSave,
       shareAttachLabel: lbl(canShare ? t.shareAttach : t.shareSave),
-      shareFilesOnly: async () => { after(await this.sendFiles(), 'share_wa_file'); },
+      shareFilesOnly: async () => { this.autoTrackFromSend('whatsapp'); after(await this.sendFiles(), 'share_wa_file'); },
       shareWaNoPhoneLabel: lbl(canShare ? t.shareWaNoPhoneShare : t.shareWaNoPhoneSave),
       shareWithText: async () => {
+        this.autoTrackFromSend(mode === 'wa' ? 'whatsapp' : 'other');
         if (mode === 'wa' && !canShare) { const r = await this.sendFiles(); if (r === 'saved') { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); after(r, 'share_wa_file'); } return; }
         if (canShare) this.copyText(msg);
         after(await this.sendFiles({ text: msg }), mode === 'wa' ? 'share_wa_file' : 'share_other');
@@ -2312,6 +2649,7 @@ class Component extends DCLogic {
       shareEmailLabel: lbl(canShare ? t.shareEmailShare : t.shareEmailSave),
       shareEmailHint: canShare ? t.shareEmailHintShare : t.shareEmailHintSave,
       shareEmailGo: async () => {
+        this.autoTrackFromSend('email');
         const to = String(this.state.shareEmail || '').trim();
         if (canShare) {
           if (to) { this.copyText(to); this.showToast(t.shareEmailCopied); }
@@ -2436,7 +2774,9 @@ class Component extends DCLogic {
     const out = {
       tplOpen: !!this.state.tplOpen, tplAnim: this.state.tplClosing ? 'anim-zoom-out' : 'anim-zoom',
       closeTpl: () => { if (this.state.tplClosing) return; this.setState({ tplClosing: true }); setTimeout(() => this.setState({ tplOpen: false, tplClosing: false }), 230); },
-      openTracker: () => { this.showToast(t.trackSoon); this.track('tracker_interest'); },
+      openTracker: () => { this.setState({ screen: 'apps' }); this.track('tracker_open', { from: 'home' }); },
+      homeTrackSub: (() => { const k = this.TRK(); const n = k.apps.length; const f = k.apps.filter((a) => this.needsFollow(a)).length;
+        return n ? n + ' application' + (n === 1 ? '' : 's') + (f ? ' · ' + f + ' need' + (f === 1 ? 's' : '') + ' follow-up' : '') : t.homeTrackSub; })(),
     };
     if (!returning) {
       return Object.assign(out, {
@@ -2466,6 +2806,288 @@ class Component extends DCLogic {
       homeMainMeta: meta, homeMainCta: step >= 0 ? t.homeResCta : t.homeResReadyCta,
       homeMainGo: () => { if (step >= 0) this.setState({ screen: 'build', step }); else this.setState({ screen: 'preview' }); this.track('continue_resume', { step }); },
     });
+  }
+
+  // ---------- Application tracker + Pass (free: 3 applications · Pass: unlimited + follow-ups) ----------
+  get PAY() {
+    return {
+      // Payments Apps Script → Deploy → Web app → paste its URL here (ends with /exec). Leave '' until payments are ready.
+      scriptUrl: 'https://script.google.com/macros/s/AKfycby6q2UZOAmEtKY0tL5T9gyJD5ZzMKIRHHivyi5Hldk1lfK9Lk1WOtClrHgw1d3-K5vd/exec',
+      freeLimit: 3,
+      followAfterDays: 7,
+      plans: [
+        { id: 'm1', name: '1 month', price: 'RM9.90', note: '30 days of Pass' },
+        { id: 'm3', name: '3 months', price: 'RM24.90', note: '90 days · about RM8.30 a month · save RM4.80', best: true },
+      ],
+    };
+  }
+  TRK() { return Object.assign({ apps: [], made: 0, pass: null }, this.state.trk || {}); }
+  setTrk(patch) { this.setState({ trk: Object.assign({}, this.TRK(), patch) }); }
+  passActive() { const p = this.TRK().pass; return !!(p && p.until > Date.now()); }
+  canAddApp() { return this.passActive() || this.TRK().made < this.PAY.freeLimit; }
+  fmtDay(ms) { if (!ms) return ''; const d = new Date(ms); return d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getFullYear(); }
+  daysSince(ms) { return ms ? Math.floor((Date.now() - ms) / 86400000) : 0; }
+  needsFollow(a) { return !a.closed && a.stage === 0 && this.daysSince(a.dates[0]) >= this.PAY.followAfterDays; }
+  addApp(a, auto) {
+    if (!this.canAddApp()) { this.openUpgradeNow('limit'); return null; }
+    const k = this.TRK();
+    const app = Object.assign({ id: 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), company: '', role: '', via: '', phone: '', email: '',
+      stage: 0, closed: '', dates: [Date.now(), 0, 0, 0], notes: '', scan: '', interviewAt: '' }, a);
+    this.setTrk({ apps: [app].concat(k.apps), made: k.made + 1 });
+    this.track('app_add', { via: app.via, auto: !!auto });
+    return app;
+  }
+  updApp(id, patch) { const k = this.TRK(); this.setTrk({ apps: k.apps.map((x) => (x.id === id ? Object.assign({}, x, patch) : x)) }); }
+  // "Send to employer" adds the application by itself (once per company + position)
+  autoTrackFromSend(via) {
+    const t = this.T();
+    const j = this.shareJob();
+    if (!j.company && !j.position) return;
+    const k = this.TRK();
+    const key = (j.company + '|' + j.position).toLowerCase();
+    if (k.apps.some((x) => (x.company + '|' + x.role).toLowerCase() === key)) return;
+    if (!this.canAddApp()) { setTimeout(() => this.showToast(t.trkFullToast), 1500); return; }
+    const tg = this.D().target || {};
+    const c = this.adContacts(tg.text);
+    this.addApp({ company: j.company, role: j.position, via, phone: this.state.sharePhone || c.phone || '', email: this.state.shareEmail || c.email || '',
+      scan: tg.text ? this.scamCheck(tg.text).level : '' }, true);
+    setTimeout(() => this.showToast(t.trkAutoAdded), 1500);
+  }
+  gcalLink(title, details, startMs, mins) {
+    const f = (ms) => { const d = new Date(ms); const p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + 'T' + p(d.getHours()) + p(d.getMinutes()) + '00'; };
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&details=' + encodeURIComponent(details) + '&dates=' + f(startMs) + '/' + f(startMs + (mins || 30) * 60000);
+  }
+  followMsg(a) {
+    const d = this.D();
+    return 'Dear Sir/Madam,\n\nI hope you are well. I applied for the ' + (a.role || 'position') + (a.company ? ' at ' + a.company : '') + ' on ' + this.fmtDay(a.dates[0]) +
+      ' and would like to kindly follow up on my application. I am still very interested in the role and happy to provide any further information.\n\nThank you for your time.' + (String(d.name || '').trim() ? '\n\n' + String(d.name).trim() : '');
+  }
+  openUpgradeNow(reason) { this.setState({ upOpen: true, upClosing: false, upReason: reason || 'plain', upStage: 'choose', upErr: '' }); this.track('upgrade_open', { reason: reason || 'plain' }); }
+  payCall(params) {
+    const q = Object.keys(params).map((k) => k + '=' + encodeURIComponent(params[k] == null ? '' : params[k])).join('&');
+    return fetch(this.PAY.scriptUrl + '?' + q).then((r) => r.json());
+  }
+  async startPay() {
+    const t = this.T();
+    if (!this.PAY.scriptUrl) { this.showToast(t.upSoonToast); this.track('pay_interest', { plan: this.state.upPlan || 'm3' }); return; }
+    const email = String(this.state.upEmail || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.setState({ upErr: t.upNeedEmail }); return; }
+    if (this.state.payBusy) return;
+    const plan = this.state.upPlan || 'm3';
+    this.setState({ payBusy: true, upErr: '' });
+    try {
+      const cur = this.TRK().pass;
+      const r = await this.payCall({ action: 'create', plan, email, code: cur && cur.until > Date.now() ? cur.code : '' });
+      if (r && r.ok && r.url) { this.track('pay_start', { plan }); window.location.href = r.url; return; }
+      this.setState({ payBusy: false, upErr: t.upPayErr });
+    } catch (e) { this.setState({ payBusy: false, upErr: t.upPayErr }); }
+  }
+  // back from CHIP: ?pay=<reference> → confirm with the Apps Script, then unlock
+  async checkPayReturn(ref, tries) {
+    const t = this.T();
+    this.setState({ upOpen: true, upClosing: false, upStage: 'checking', payCheckFailed: false, payRef: ref });
+    for (let i = 0; i < (tries || 6); i++) {
+      try {
+        const r = await this.payCall({ action: 'verify', ref });
+        if (r && r.ok && r.code) {
+          this.setTrk({ pass: { code: r.code, until: r.until, plan: r.plan } });
+          this.setState({ upStage: 'done', payDone: { code: r.code, until: r.until } });
+          this.track('pay_success', { plan: r.plan });
+          return;
+        }
+      } catch (e) {}
+      await new Promise((res) => setTimeout(res, 2500));
+    }
+    this.setState({ payCheckFailed: true });
+    this.track('pay_check_failed');
+  }
+  handlePayUrl() {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const ref = q.get('pay'), failed = q.get('pay_failed');
+      if (!ref && !failed) return;
+      window.history.replaceState(null, '', window.location.pathname);
+      if (ref && this.PAY.scriptUrl) { this.setState({ screen: 'apps' }); this.checkPayReturn(ref); }
+      else if (failed) { this.setState({ screen: 'apps' }); setTimeout(() => this.showToast(this.T().payFailed), 600); this.track('pay_failed'); }
+    } catch (e) {}
+  }
+  async redeemNow() {
+    const t = this.T();
+    const code = String(this.state.upCode || '').trim().toUpperCase();
+    if (!code) return;
+    if (!this.PAY.scriptUrl) { this.showToast(t.upSoonToast); return; }
+    this.setState({ redeemBusy: true, upErr: '' });
+    try {
+      const r = await this.payCall({ action: 'redeem', code });
+      if (r && r.ok && r.until > Date.now()) {
+        this.setTrk({ pass: { code, until: r.until, plan: r.plan } });
+        this.setState({ redeemBusy: false, upOpen: false, upCode: '' });
+        this.showToast(t.upCodeOk); this.track('code_redeem');
+        return;
+      }
+      this.setState({ redeemBusy: false, upErr: t.upCodeBad });
+    } catch (e) { this.setState({ redeemBusy: false, upErr: t.upPayErr }); }
+  }
+  trkVals() {
+    const t = this.T();
+    const k = this.TRK();
+    const paid = this.passActive();
+    const P = this.PAY;
+    const TONE = [{ c: '#6B4EF2', fg: '#fff', dark: true }, { c: '#C93F33', fg: '#fff', dark: true }, { c: '#F7C744', fg: '#1D1D1F', dark: false }, { c: '#C9D886', fg: '#1D1D1F', dark: false }];
+    const CLOSED = { c: '#1D1D1F', fg: '#fff', dark: true };
+    const stageNames = [t.stSent, t.stScreen, t.stInterview, t.stOffer];
+    const statusOf = (a) => (a.closed ? Object.assign({ label: a.closed === 'rejected' ? t.stRejected : t.stNoReply, key: 'closed' }, CLOSED) : Object.assign({ label: stageNames[a.stage], key: ['sent', 'screen', 'interview', 'offer'][a.stage] }, TONE[a.stage]));
+    const viaName = { whatsapp: t.viaWa, email: t.viaEmail, walkin: t.viaWalk, portal: t.viaPortal, other: t.viaOther };
+    const filter = this.state.trkFilter || 'all';
+    const groups = { all: () => true, sent: (s) => s === 'sent' || s === 'screen', interview: (s) => s === 'interview', offer: (s) => s === 'offer', closed: (s) => s === 'closed' };
+    const shown = k.apps.filter((a) => groups[filter](statusOf(a).key));
+    const follows = k.apps.filter((a) => this.needsFollow(a));
+    const waiting = k.apps.filter((a) => !a.closed && a.stage <= 1).length;
+    const initials = (s) => String(s || '?').replace(/\b(sdn|bhd|berhad|plt|enterprise)\b\.?/gi, '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
+    const out = {
+      trkSummary: k.apps.length ? k.apps.length + ' application' + (k.apps.length === 1 ? '' : 's') + ' · ' + waiting + ' waiting for a reply' : '',
+      trkFree: !paid, trkPaid: paid,
+      trkPlanLabel: 'Free plan: ' + Math.min(k.made, P.freeLimit) + ' / ' + P.freeLimit + ' used',
+      trkBars: Array.from({ length: P.freeLimit }, (_, i) => (i < k.made ? '#6B4EF2' : '#E2DDD0')),
+      trkPassLabel: paid ? t.activeUntil + this.fmtDay(k.pass.until) : '',
+      trkCodeLabel: paid ? 'Unlock code: ' + k.pass.code : '',
+      copyCode: () => { const c = (this.state.payDone && this.state.payDone.code) || (k.pass && k.pass.code) || ''; if (c && this.copyText(c)) this.showToast(t.trkCopied); },
+      trkHasApps: k.apps.length > 0, trkEmpty: k.apps.length === 0,
+      trkFilters: [['all', 'All (' + k.apps.length + ')'], ['sent', t.stSent], ['interview', t.stInterview], ['offer', t.stOffer], ['closed', 'Closed']].map(([key, label]) => ({
+        label, bg: filter === key ? '#1D1D1F' : '#fff', fg: filter === key ? '#fff' : '#1D1D1F', border: filter === key ? '#1D1D1F' : '#E2DDD0',
+        pick: () => this.setState({ trkFilter: key }),
+      })),
+      trkHasFollow: follows.length > 0,
+      trkFollowText: follows.length + (follows.length === 1 ? ' application needs' : ' applications need') + ' a follow-up — no reply for ' + P.followAfterDays + '+ days.',
+      followNudgeGo: () => { if (!paid) { this.openUpgradeNow('follow'); return; } this.setState({ appId: follows[0].id, appClosing: false }); },
+      trkCards: shown.map((a, i) => {
+        const st = statusOf(a), last = i === shown.length - 1;
+        return {
+          company: a.company || a.role || 'Application', role: a.company ? a.role : '', initials: initials(a.company || a.role),
+          bg: st.c, fg: st.fg, status: st.label, follow: this.needsFollow(a),
+          arrowBg: st.dark ? '#fff' : '#1D1D1F', arrowFg: st.dark ? '#1D1D1F' : '#fff',
+          chipBg: st.dark ? 'rgba(255,255,255,.22)' : '#1D1D1F', chipFg: '#fff',
+          mt: i === 0 ? '0px' : '-22px', pb: last ? '16px' : '34px',
+          sent: 'Sent ' + this.fmtDay(a.dates[0]) + (a.stage === 0 && !a.closed ? ' · ' + this.daysSince(a.dates[0]) + 'd ago' : ''),
+          open: () => this.setState({ appId: a.id, appClosing: false }),
+        };
+      }),
+      openAddApp: () => { if (!this.canAddApp()) { this.openUpgradeNow('limit'); return; } this.setState({ addOpen: true, addClosing: false, addForm: { via: 'whatsapp' }, addErr: '' }); },
+      openUpgrade: () => this.openUpgradeNow('plain'),
+    };
+    // --- add sheet ---
+    const f = this.state.addForm || {};
+    const setF = (key) => (ev) => this.setState({ addForm: Object.assign({}, this.state.addForm || {}, { [key]: ev.target.value }) });
+    Object.assign(out, {
+      addOpen: !!this.state.addOpen, addAnim: this.state.addClosing ? 'anim-sheet-out' : 'anim-sheet', addBgAnim: this.state.addClosing ? 'anim-fade-out' : 'anim-fade',
+      closeAddApp: () => { if (this.state.addClosing) return; this.setState({ addClosing: true }); setTimeout(() => this.setState({ addOpen: false, addClosing: false }), 270); },
+      addHint: paid ? t.activeUntil + this.fmtDay(k.pass.until) : 'Free plan: ' + Math.min(k.made, P.freeLimit) + ' / ' + P.freeLimit + ' used',
+      addCompany: f.company || '', addRole: f.role || '', addPhone: f.phone || '', addEmail: f.email || '',
+      onAddCompany: setF('company'), onAddRole: setF('role'), onAddPhone: setF('phone'), onAddEmail: setF('email'),
+      addVias: [['whatsapp', t.viaWa], ['email', t.viaEmail], ['portal', t.viaPortal], ['walkin', t.viaWalk], ['other', t.viaOther]].map(([key, label]) => ({
+        label, bg: f.via === key ? '#1D1D1F' : '#fff', fg: f.via === key ? '#fff' : '#1D1D1F', border: f.via === key ? '#1D1D1F' : '#E2DDD0',
+        pick: () => this.setState({ addForm: Object.assign({}, this.state.addForm || {}, { via: key }) }),
+      })),
+      addErr: this.state.addErr || '', addHasErr: !!this.state.addErr,
+      saveAddApp: () => {
+        const ff = this.state.addForm || {};
+        const company = String(ff.company || '').trim(), role = String(ff.role || '').trim();
+        if (!company && !role) { this.setState({ addErr: t.trkNeedName }); return; }
+        const a = this.addApp({ company, role, via: ff.via || '', phone: String(ff.phone || '').trim(), email: String(ff.email || '').trim() });
+        if (a) { this.setState({ addClosing: true }); setTimeout(() => this.setState({ addOpen: false, addClosing: false }), 270); }
+      },
+    });
+    // --- detail ---
+    const a = k.apps.find((x) => x.id === this.state.appId);
+    out.appOpen = !!a;
+    out.appAnim = this.state.appClosing ? 'anim-zoom-out' : 'anim-zoom';
+    out.closeApp = () => { if (this.state.appClosing) return; this.setState({ appClosing: true }); setTimeout(() => this.setState({ appId: null, appClosing: false }), 230); };
+    if (a) {
+      const notes = [t.stSentNote, t.stScreenNote, t.stInterviewNote, t.stOfferNote];
+      const scanMap = { high: ['⚠ Ad had serious warning signs', '#FFE9E7', '#B42318'], warn: ['Ad had some warning signs', '#FFF4E5', '#8A4B00'], none: ['✓ Ad scanned · no warning signs', '#E6EDC4', '#3B4A0F'] };
+      const sm = scanMap[a.scan];
+      const canFollow = !a.closed && a.stage === 0 && this.daysSince(a.dates[0]) >= 3;
+      const waNum = this.waNumber(a.phone);
+      Object.assign(out, {
+        appCompany: a.company || a.role || 'Application', appRole: a.company ? a.role : '',
+        appVia: (a.via ? t.sentVia + viaName[a.via] + ' · ' : 'Sent ') + this.fmtDay(a.dates[0]),
+        appHasScan: !!sm, appScanLabel: sm ? sm[0] : '', appScanBg: sm ? sm[1] : '', appScanFg: sm ? sm[2] : '',
+        appStages: stageNames.map((title, i) => {
+          if (a.closed && i > a.stage) return null;
+          const done = i < a.stage || (a.closed && i <= a.stage), cur = i === a.stage && !a.closed, fut = i > a.stage;
+          const tone = TONE[i];
+          return {
+            chip: 'Stage ' + (i + 1), title, note: cur || fut ? notes[i] : '',
+            date: a.dates[i] ? (done ? '✓ ' : '') + this.fmtDay(a.dates[i]) : '',
+            size: cur ? '23px' : '17px', isFuture: fut && !a.closed, isInterview: cur && i === 2,
+            bg: fut ? '#fff' : tone.c, fg: fut ? '#1D1D1F' : tone.fg, border: fut ? '1.5px dashed #CBC4B4' : '0',
+            chipBg: fut ? '#F1EEE6' : (i === 1 ? '#fff' : '#1D1D1F'), chipFg: fut ? '#4A4F57' : (i === 1 ? '#1D1D1F' : '#fff'),
+            reach: () => { const d = a.dates.slice(); d[i] = Date.now(); this.updApp(a.id, { stage: i, dates: d }); this.track('app_stage', { stage: i }); },
+          };
+        }).filter(Boolean),
+        appInterview: a.interviewAt || '',
+        onInterview: (ev) => this.updApp(a.id, { interviewAt: ev.target.value }),
+        interviewCalLabel: paid ? 'Add interview to calendar' : 'Add to calendar · Pass',
+        interviewCal: () => {
+          if (!paid) { this.openUpgradeNow('follow'); return; }
+          const when = a.interviewAt ? new Date(a.interviewAt).getTime() : Date.now() + 86400000;
+          window.open(this.gcalLink('Interview: ' + (a.role || '') + (a.company ? ' at ' + a.company : ''), 'Tracked in ArtelierIrfan Resume.' + (a.notes ? '\n\n' + a.notes : ''), when, 60), '_blank');
+          this.track('calendar_add', { kind: 'interview' });
+        },
+        appIsClosed: !!a.closed, appIsOpenCase: !a.closed, appClosedLabel: a.closed === 'rejected' ? t.stRejected : t.stNoReply,
+        markRejected: () => this.updApp(a.id, { closed: 'rejected' }),
+        markNoReply: () => this.updApp(a.id, { closed: 'noreply' }),
+        reopenApp: () => this.updApp(a.id, { closed: '' }),
+        appCanFollow: canFollow,
+        appFollowTitle: 'No reply after ' + this.daysSince(a.dates[0]) + ' days',
+        followWaLabel: waNum ? 'Follow up on WhatsApp' : 'Copy follow-up message',
+        followWa: () => {
+          if (!paid) { this.openUpgradeNow('follow'); return; }
+          const msg = this.followMsg(a);
+          if (waNum) window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg), '_blank');
+          else if (this.copyText(msg)) this.showToast(t.shareCopied);
+          this.track('follow_up', { wa: !!waNum });
+        },
+        followCal: () => {
+          if (!paid) { this.openUpgradeNow('follow'); return; }
+          const tmr = new Date(); tmr.setDate(tmr.getDate() + 1); tmr.setHours(9, 0, 0, 0);
+          window.open(this.gcalLink('Follow up: ' + (a.role || '') + (a.company ? ' at ' + a.company : ''), this.followMsg(a), tmr.getTime(), 15), '_blank');
+          this.track('calendar_add', { kind: 'follow' });
+        },
+        appNotes: a.notes || '', onAppNotes: (ev) => this.updApp(a.id, { notes: ev.target.value }),
+        appContact: [a.phone ? 'WhatsApp: ' + a.phone : '', a.email ? 'E-mail: ' + a.email : ''].filter(Boolean).join(' · '),
+        deleteApp: () => { const kk = this.TRK(); this.setTrk({ apps: kk.apps.filter((x) => x.id !== a.id) }); this.setState({ appId: null }); this.showToast(t.trkDeleted); },
+      });
+    }
+    // --- upgrade sheet ---
+    const stage = this.state.upStage || 'choose';
+    const plan = this.state.upPlan || 'm3';
+    const reason = this.state.upReason || 'plain';
+    const done = this.state.payDone;
+    Object.assign(out, {
+      upOpen: !!this.state.upOpen, upAnim: this.state.upClosing ? 'anim-sheet-out' : 'anim-sheet', upBgAnim: this.state.upClosing ? 'anim-fade-out' : 'anim-fade',
+      closeUpgrade: () => { if (this.state.upClosing) return; this.setState({ upClosing: true }); setTimeout(() => this.setState({ upOpen: false, upClosing: false, upStage: 'choose' }), 270); },
+      upIsChoose: stage === 'choose', upIsChecking: stage === 'checking', upIsDone: stage === 'done',
+      upTitle: reason === 'limit' ? t.upTitleLimit : reason === 'follow' ? t.upTitleFollow : t.upTitlePlain,
+      upPlans: P.plans.map((p) => ({
+        name: p.name, price: p.price, note: p.note, best: !!p.best,
+        bg: plan === p.id ? '#F4F0FE' : '#fff', border: plan === p.id ? '#6B4EF2' : '#E2DDD0', radio: plan === p.id ? '#6B4EF2' : '#CBC4B4', dot: plan === p.id ? '#6B4EF2' : 'transparent',
+        pick: () => this.setState({ upPlan: p.id }),
+      })),
+      upEmail: this.state.upEmail != null ? this.state.upEmail : (this.D().email || ''), onUpEmail: (ev) => this.setState({ upEmail: ev.target.value }),
+      upErr: this.state.upErr || '', upHasErr: !!this.state.upErr,
+      payBtnBg: P.scriptUrl ? '#6B4EF2' : '#9A9488',
+      payBtnLabel: !P.scriptUrl ? t.upPaySoon : this.state.payBusy ? t.upPayBusy : t.upPay + (P.plans.find((p) => p.id === plan) || P.plans[1]).price,
+      startPay: () => this.startPay(),
+      upShowRedeem: !!this.state.upShowRedeem, toggleRedeem: () => this.setState({ upShowRedeem: !this.state.upShowRedeem }),
+      upCode: this.state.upCode || '', onUpCode: (ev) => this.setState({ upCode: ev.target.value }),
+      redeemLabel: this.state.redeemBusy ? '…' : t.upRedeem, redeemCode: () => this.redeemNow(),
+      payCheckText: this.state.payCheckFailed ? t.payCheckFail : t.payCheckWait, payCheckFailed: !!this.state.payCheckFailed,
+      retryCheck: () => this.checkPayReturn(this.state.payRef, 4),
+      payDoneText: done ? t.activeUntil + this.fmtDay(done.until) + '. Track as many applications as you like.' : '',
+      payDoneCode: done ? done.code : '',
+    });
+    return out;
   }
 
   // ---------- data ----------
@@ -2551,6 +3173,8 @@ class Component extends DCLogic {
         this.setState({ d: o.d || null, tpl: o.tpl || 'moden', lang: 'en', mColor: o.mColor || 'navy', editedAt: o.editedAt || 0 });
       }
     } catch (e) {}
+    try { const rt = window.localStorage.getItem('artelier-apps-v1'); if (rt) { const k = JSON.parse(rt); if (k && Array.isArray(k.apps)) this.setState({ trk: k }); } } catch (e) {}
+    setTimeout(() => this.handlePayUrl(), 300);
     this.paint();
     setTimeout(() => this.paint(), 400);
     this.setupAnalytics();
@@ -2565,6 +3189,7 @@ class Component extends DCLogic {
   growBox(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; }
   growDuties() { Array.prototype.forEach.call(document.querySelectorAll('textarea[data-grow]'), (el) => this.growBox(el)); }
   componentDidUpdate() {
+    if (this.state.trk && this._trkSaved !== this.state.trk) { this._trkSaved = this.state.trk; try { window.localStorage.setItem('artelier-apps-v1', JSON.stringify(this.state.trk)); } catch (e) {} }
     this.paint();
     this.growDuties();
     this.animateNav();
@@ -3288,7 +3913,7 @@ class Component extends DCLogic {
     el.classList.add(cls);
   }
   animateNav() {
-    const order = { home: 0, build: 1, preview: 2 };
+    const order = { home: 0, build: 1, apps: 2, preview: 3 };
     const sc = this.state.screen, st = this.state.step || 0;
     if (this._navScreen !== undefined && this._navScreen !== sc) {
       const label = sc === 'home' ? 'Home' : sc === 'build' ? 'Builder' : 'Preview';
@@ -3598,6 +4223,7 @@ class Component extends DCLogic {
     const tabs = [
       { key: 'home', label: t.tabHome, isHome: true },
       { key: 'build', label: t.tabBuild, isBuild: true },
+      { key: 'apps', label: t.tabApps, isApps: true },
       { key: 'preview', label: t.tabPreview, isPreview: true },
     ].map((x) => Object.assign(x, { active: screen === x.key, inactive: screen !== x.key,
       go: () => { if (x.key === 'preview' && screen !== 'preview') this.track('preview_open', { from: 'tab' }); this.setState({ screen: x.key }); } }));
@@ -3609,7 +4235,8 @@ class Component extends DCLogic {
       msBg: lang === 'ms' ? accent : 'transparent', enBg: lang === 'en' ? accent : 'transparent', msFg: lang === 'ms' ? '#fff' : '#1D1D1F', enFg: lang === 'en' ? '#fff' : '#1D1D1F',
       setMs: () => { if (lang !== 'ms') { this.setState({ lang: 'ms' }); this.track('lang_switch', { lang: 'ms' }); } },
       setEn: () => { if (lang !== 'en') { this.setState({ lang: 'en' }); this.track('lang_switch', { lang: 'en' }); } },
-      isHome: screen === 'home', isBuild: screen === 'build', isPreview: screen === 'preview',
+      isHome: screen === 'home', isBuild: screen === 'build', isPreview: screen === 'preview', isApps: screen === 'apps',
+      ...this.trkVals(),
       startBuild: () => { this.setState({ screen: 'build', step: 0 }); this.track('start_build', { from: 'hero' }); },
       ...(() => {
         // template carousel on Home
